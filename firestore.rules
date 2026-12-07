@@ -1,0 +1,114 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function signedInUid() {
+      return request.auth.uid;
+    }
+
+    function userRecord() {
+      return get(/databases/$(database)/documents/users/$(signedInUid())).data;
+    }
+
+    function isActiveUser() {
+      return isSignedIn() && userRecord().isActive == true;
+    }
+
+    function isAdmin() {
+      return isActiveUser()
+        && request.auth.token.admin == true
+        && userRecord().role == 'admin';
+    }
+
+    function isOwner(resource) {
+      return isActiveUser() && resource.data.authorId == signedInUid();
+    }
+
+    // Public library projection. Only trusted Cloud Functions write here, and
+    // the projection is built without private account or review data.
+    match /publicWritings/{writingId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /publicAuthors/{authorId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Full writing records are private. Students can read their own writing;
+    // administrators can read every writing for editorial work.
+    match /writings/{writingId} {
+      allow get, list: if isAdmin() || isOwner(resource);
+      allow write: if false;
+    }
+
+    // Student-visible editorial feedback. Internal review notes are stored in
+    // the separate /reviews collection and are never exposed here.
+    match /feedback/{feedbackId} {
+      allow get, list: if isAdmin()
+        || (isActiveUser() && resource.data.authorId == signedInUid());
+      allow write: if false;
+    }
+
+    // Internal editorial notes and review history.
+    match /reviews/{reviewId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Account records contain private email addresses and student identifiers.
+    match /users/{userId} {
+      allow get: if isAdmin() || (isActiveUser() && signedInUid() == userId);
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    match /categories/{categoryId} {
+      allow get, list: if resource.data.isActive == true || isAdmin();
+      allow write: if false;
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow get, list: if isActiveUser() && resource.data.userId == signedInUid();
+      allow update: if isActiveUser()
+        && resource.data.userId == signedInUid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+      allow create, delete: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /contactMessages/{messageId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Contact rate-limit records are an internal anti-spam mechanism.
+    match /contactRateLimits/{emailHash} {
+      allow read, write: if false;
+    }
+
+    // Deny anything not explicitly matched above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

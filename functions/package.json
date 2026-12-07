@@ -1,0 +1,29 @@
+{
+  "name": "student-writing-portal-functions",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Trusted backend for the Student Writing Portal.",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "serve": "npm run build && firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0",
+    "mammoth": "^1.13.0",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/sanitize-html": "^2.16.2",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --font-sans: "Inter Variable", "Noto Sans Malayalam", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", "Noto Sans Malayalam", ui-serif, Georgia, serif;
+  --font-malayalam: "Noto Sans Malayalam", "Inter Variable", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-card: 0 1px 3px rgb(15 23 42 / 0.05), 0 12px 32px -16px rgb(15 23 42 / 0.14);
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #17365d;
+  --primary-foreground: #f8fafc;
+  --secondary: #eff6ff;
+  --secondary-foreground: #17365d;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #dbeafe;
+  --accent-foreground: #1e3a8a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+  --info: #2563eb;
+  --info-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #2563eb;
+  --sidebar: #17365d;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-accent: #1e4572;
+  --sidebar-border: #2b507c;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #bfdbfe;
+    color: #0f2c4f;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-balance;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .font-malayalam {
+    font-family: var(--font-malayalam);
+  }
+
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .prose-writing {
+    @apply text-[1.0625rem] leading-[1.9] text-gray-800;
+    font-family: var(--font-serif);
+  }
+
+  .prose-writing p {
+    @apply my-4;
+  }
+
+  .prose-writing h1,
+  .prose-writing h2,
+  .prose-writing h3 {
+    @apply mt-8 mb-3 font-serif font-semibold text-[#17365D];
+  }
+
+  .prose-writing h1 { @apply text-3xl; }
+  .prose-writing h2 { @apply text-2xl; }
+  .prose-writing h3 { @apply text-xl; }
+  .prose-writing ul { @apply my-4 list-disc pl-7; }
+  .prose-writing ol { @apply my-4 list-decimal pl-7; }
+  .prose-writing li { @apply my-1.5; }
+  .prose-writing blockquote {
+    @apply my-6 border-l-4 border-[#93c5fd] bg-blue-50/50 py-3 pl-5 pr-4 text-gray-700 italic;
+  }
+  .prose-writing a { @apply text-blue-700 underline underline-offset-2; }
+  .prose-writing strong { @apply font-semibold text-gray-900; }
+  .prose-writing hr { @apply my-8 border-border; }
+
+  .prose-writing[lang="ml"] {
+    font-family: var(--font-malayalam);
+    @apply leading-[2.1];
+  }
+
+  .editor-content .ProseMirror {
+    @apply min-h-[22rem] px-5 py-4 text-base leading-8 outline-none;
+  }
+
+  .editor-content .ProseMirror p.is-editor-empty:first-child::before {
+    @apply pointer-events-none float-left h-0 text-muted-foreground;
+    content: attr(data-placeholder);
+  }
+
+  .editor-content .ProseMirror h1 { @apply mt-6 mb-3 text-2xl font-semibold text-[#17365D]; }
+  .editor-content .ProseMirror h2 { @apply mt-5 mb-2 text-xl font-semibold text-[#17365D]; }
+  .editor-content .ProseMirror h3 { @apply mt-4 mb-2 text-lg font-semibold text-[#17365D]; }
+  .editor-content .ProseMirror p { @apply my-2; }
+  .editor-content .ProseMirror ul { @apply my-2 list-disc pl-6; }
+  .editor-content .ProseMirror ol { @apply my-2 list-decimal pl-6; }
+  .editor-content .ProseMirror blockquote {
+    @apply my-4 border-l-4 border-blue-200 bg-blue-50/40 py-2 pl-4 italic;
+  }
+  .editor-content .ProseMirror:focus { @apply outline-none; }
+  .editor-content .ProseMirror a { @apply text-blue-700 underline; }
+
+  .surface {
+    @apply rounded-xl border border-border bg-card shadow-[var(--shadow-soft)];
+  }
+
+  .print-only {
+    display: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.18s ease-out both;
+}
+
+[data-state="open"].dialog-overlay {
+  animation: fade-in 0.18s ease-out;
+}
+
+[data-state="open"].dialog-content {
+  animation: scale-in 0.18s ease-out;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 18mm 20mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+  }
+
+  body {
+    font-size: 11pt;
+    color: #111827;
+  }
+
+  .no-print, header, footer, nav, aside {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-page {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .prose-writing {
+    font-size: 11.5pt;
+    line-height: 1.85;
+  }
+
+  .prose-writing h1,
+  .prose-writing h2,
+  .prose-writing h3 {
+    break-after: avoid;
+  }
+
+  .print-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 240mm;
+    text-align: center;
+  }
+}
